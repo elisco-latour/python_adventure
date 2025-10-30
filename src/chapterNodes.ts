@@ -205,6 +205,13 @@ export class ChapterNodeManager {
   }
 
   /**
+   * Get node by mesh object (for raycasting)
+   */
+  getNodeByMesh(mesh: THREE.Object3D): ChapterNode | undefined {
+    return Array.from(this.nodes.values()).find((node) => node.mesh === mesh);
+  }
+
+  /**
    * Update all nodes
    */
   updateAll(time: number): void {

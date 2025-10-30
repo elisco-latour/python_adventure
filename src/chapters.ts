@@ -35,6 +35,7 @@ export interface Chapter {
   lessons: Lesson[];
   status: 'locked' | 'available' | 'in-progress' | 'completed';
   completionPercentage: number;
+  completedLessons: number;
   difficulty: 'beginner' | 'intermediate' | 'advanced';
 }
 
@@ -52,6 +53,7 @@ export const CHAPTERS: Chapter[] = [
     difficulty: 'beginner',
     status: 'available',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -125,6 +127,7 @@ For this course, you can use our online editor or install locally!`,
     difficulty: 'beginner',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -236,6 +239,7 @@ is_teen = age < 20  # False`,
     difficulty: 'beginner',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -318,6 +322,7 @@ print(not False)                  # True`,
     difficulty: 'intermediate',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -397,6 +402,7 @@ print(f"Your grade is {grade}")`,
     difficulty: 'intermediate',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -477,6 +483,7 @@ These help you control loop behavior.`,
     difficulty: 'intermediate',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -555,6 +562,7 @@ print(unique_numbers)  # {1, 2, 3}`,
     difficulty: 'intermediate',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -631,6 +639,7 @@ print(result)  # 8`,
     difficulty: 'advanced',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -695,6 +704,7 @@ This is the best practice and prevents errors!`,
     difficulty: 'advanced',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
@@ -765,6 +775,7 @@ print(mymodule.greet("Alice"))`,
     difficulty: 'advanced',
     status: 'locked',
     completionPercentage: 0,
+    completedLessons: 0,
     lessons: [
       {
         id: 1,
