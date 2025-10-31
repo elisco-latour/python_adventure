@@ -148,17 +148,32 @@ export class Scene3D {
     this.lessonDisplay.onChapterCompleted = () => {
       if (this.selectedChapter) {
         const chapterId = this.selectedChapter.chapter.id;
+        const chapterName = this.selectedChapter.chapter.name;
+        
+        console.log(`📍 Chapter completion triggered for Chapter ${chapterId}: ${chapterName}`);
+        
         this.chapterNodeManager.updateChapterStatus(chapterId, 'completed');
         this.selectedChapter.chapter.completedLessons = this.selectedChapter.chapter.lessons.length;
         this.lessonDisplay.closeLesson();
         
         // Track progress (Phase 4)
+        console.log(`📝 Calling progressTracker.completeChapter(${chapterId})`);
         this.progressTracker.completeChapter(chapterId);
+        console.log(`✅ ProgressTracker.completeChapter() completed`);
+        
+        // Verify data is saved
+        const savedData = localStorage.getItem('python-course-progress');
+        console.log(`💾 LocalStorage check - python-course-progress exists:`, !!savedData);
+        if (savedData) {
+          const parsed = JSON.parse(savedData);
+          console.log(`📊 Saved completion status for chapter ${chapterId}:`, parsed.completedChapters);
+        }
+        
         this.statsPanel.updateDisplay();
         this.statsPanel.checkAndDisplayNewAchievements();
         
         // Show completion message
-        alert(`🎉 Congratulations! You completed ${this.selectedChapter.chapter.name}!`);
+        alert(`🎉 Congratulations! You completed ${chapterName}!`);
       }
     };
   }

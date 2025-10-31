@@ -143,9 +143,22 @@ export class ProgressTracker {
     try {
       this.data.updatedAt = Date.now()
       const json = JSON.stringify(this.data)
+      console.log(`[ProgressTracker.save] Attempting to save ${json.length} bytes to localStorage`);
+      console.log(`[ProgressTracker.save] Data being saved:`, this.data);
+      
       localStorage.setItem(this.STORAGE_KEY, json)
+      console.log(`[ProgressTracker.save] ✅ Successfully saved to key: ${this.STORAGE_KEY}`);
+      
       // Create backup every save
       localStorage.setItem(this.BACKUP_KEY, json)
+      console.log(`[ProgressTracker.save] ✅ Successfully saved backup to key: ${this.BACKUP_KEY}`);
+      
+      // Verify data was actually saved
+      const verifyMain = localStorage.getItem(this.STORAGE_KEY);
+      const verifyBackup = localStorage.getItem(this.BACKUP_KEY);
+      console.log(`[ProgressTracker.save] ✅ Verification - Main storage exists:`, !!verifyMain);
+      console.log(`[ProgressTracker.save] ✅ Verification - Backup storage exists:`, !!verifyBackup);
+      
       console.log('💾 Progress saved')
     } catch (error) {
       console.error('❌ Error saving progress:', error)
@@ -222,19 +235,31 @@ export class ProgressTracker {
    * Mark a chapter as completed
    */
   completeChapter(chapterId: number): void {
+    console.log(`[ProgressTracker] completeChapter() called with chapterId: ${chapterId}`);
+    
     this.startChapter(chapterId)
     const progress = this.data.chapterProgress[chapterId]
+    console.log(`[ProgressTracker] Chapter progress object:`, progress);
+    
     progress.completed = Date.now()
+    console.log(`[ProgressTracker] Set completed timestamp to ${progress.completed}`);
 
     // Add to completed chapters if not already there
     if (!this.data.completedChapters.includes(chapterId)) {
       this.data.completedChapters.push(chapterId)
       this.data.completedChapters.sort((a, b) => a - b)
+      console.log(`[ProgressTracker] Added chapter ${chapterId} to completedChapters:`, this.data.completedChapters);
+    } else {
+      console.log(`[ProgressTracker] Chapter ${chapterId} already in completedChapters`);
     }
 
     // Update overall completion
     this.calculateCompletion()
+    console.log(`[ProgressTracker] Updated overall completion to: ${this.data.overallCompletion}%`);
+    
+    console.log(`[ProgressTracker] Calling save()...`);
     this.save()
+    console.log(`[ProgressTracker] Save completed`);
   }
 
   /**
